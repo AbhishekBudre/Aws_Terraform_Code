@@ -688,8 +688,9 @@ resource "aws_instance" "mumbai_vpc_instance" {
   }
 
   depends_on = [
-  aws_vpc_peering_connection_accepter.singapore_vpc_accepter
+  aws_ec2_transit_gateway_peering_attachment_accepter.singapore_virginia
 ]
+
 }
 #############################################
 # Singapore vpc Instance
@@ -713,8 +714,9 @@ resource "aws_instance" "singapore_vpc_instance" {
   }
 
  depends_on = [
-  aws_vpc_peering_connection_accepter.virginia_vpc_accepter
+  aws_ec2_transit_gateway_peering_attachment_accepter.virginia_mumbai
 ]
+
 }
 #############################################
 # Virginia vpc Instance
@@ -739,6 +741,7 @@ resource "aws_instance" "virginia_vpc_instance" {
   }
 
  depends_on = [
-  aws_vpc_peering_connection_accepter.mumbai_vpc_accepter
+  aws_ec2_transit_gateway_peering_attachment_accepter.mumbai_singapore
 ]
+
 }
